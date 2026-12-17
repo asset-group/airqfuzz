@@ -96,13 +96,13 @@ $ tar -I zstd -xvf <target.tar.zst>
 ## 3.2 Target Config NXP KW41Z BLE
 ## 3.3 Target Patch NXP KW41Z BLE -->
 ## 3.1 Target Firmware NXP KW41Z BLE
-[Ble binary](./target-nxp/firmware/)
-[Ble elf](./target-nxp/firmware/)
+[SDK 2.2.3 BLE binary](./target-nxp/nxp-ble.bin) and [ELF](./target-nxp/nxp-ble.elf)
+[SDK 2.2.0 BLE binary](./target-nxp-multiversion/nxp-ble.bin) and [ELF](./target-nxp-multiversion/nxp-ble.elf)
 ## 3.2 Target Config NXP KW41Z BLE
-[Ble config](./target-nxp-multiversion/)
+[SDK 2.2.3 config](./target-nxp/config.yml) and [SDK 2.2.0 config](./target-nxp-multiversion/config.yml)
 ## 3.3 Target Patch NXP KW41Z BLE
-[Ble patch](./target-nxp/hook_multi_version/)
-[Ble patch for fuzzing](./target-nxp/hook_multi_version/)
+[SDK 2.2.3 standalone hook](./target-nxp/hook_without_fuzzer.rs) and [fuzzing hook](./target-nxp/hook.rs)
+[SDK 2.2.0 standalone hook](./target-nxp-multiversion/hook_without_fuzzer.rs) and [fuzzing hook](./target-nxp-multiversion/hook.rs)
 
 ## 🧑‍💻 4. Input Runner
 Once meaningful emulation session has been done. a corpus archive file will be saved at target_folder/runs directory. After un-tar it, individual file could be retrieved.
