@@ -1,0 +1,10 @@
+../framework/DCDC/Source/DCDC.c:633:8:DCDC_Init	0	static
+../framework/DCDC/Source/DCDC.c:740:8:DCDC_SetOutputVoltageTargets	0	static
+../framework/DCDC/Source/DCDC.c:827:10:DCDC_McuVOutputTargetTomV	0	static
+../framework/DCDC/Source/DCDC.c:840:10:DCDC_1P8OutputTargetTomV	0	static
+../framework/DCDC/Source/DCDC.c:865:8:DCDC_PrepareForPulsedMode	0	static
+../framework/DCDC/Source/DCDC.c:895:8:DCDC_PrepareForContinuousMode	0	static
+../framework/DCDC/Source/DCDC.c:924:8:DCDC_SetUpperLimitDutyCycle	0	static
+../framework/DCDC/Source/DCDC.c:961:8:DCDC_GetPowerSwitchStatus	0	static
+../framework/DCDC/Source/DCDC.c:992:6:DCDC_ShutDown	0	static
+../framework/DCDC/Source/DCDC.c:1019:8:DCDC_InstallPSwitchCallback	0	static

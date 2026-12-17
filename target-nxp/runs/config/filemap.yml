@@ -1,0 +1,4 @@
+---
+nxp-ble.bin: config/file-storage/306fed34376e2907/nxp-ble.bin
+target-nxp/config.yml: config/file-storage/3edeefc727531521/config.yml
+nxp-ble.elf: config/file-storage/c0d3ffd319601905/nxp-ble.elf

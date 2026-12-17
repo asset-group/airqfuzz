@@ -1,0 +1,672 @@
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> common/src/fs.rs:107:22
+    |
+107 | pub fn decoder(path: &Path) -> Result<zstd::Decoder<BufReader<File>>> {
+    |                      ^^^^^            ------------------------------ the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+107 | pub fn decoder(path: &Path) -> Result<zstd::Decoder<'_, BufReader<File>>> {
+    |                                                     +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> common/src/fs.rs:124:28
+    |
+124 | pub fn decoder_slice(data: &[u8]) -> Result<zstd::Decoder<BufReader<&[u8]>>> {
+    |                            ^^^^^            -------------------------------
+    |                            |                |                       |
+    |                            |                |                       the same lifetime is elided here
+    |                            |                the same lifetime is hidden here
+    |                            the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+124 | pub fn decoder_slice(data: &[u8]) -> Result<zstd::Decoder<'_, BufReader<&[u8]>>> {
+    |                                                           +++
+
+warning: `common` (lib) generated 2 warnings
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> archive/src/lib.rs:49:19
+   |
+49 |     pub fn borrow(&self) -> Ref<Builder<ArchiveWriter>> {
+   |                   ^^^^^     --------------------------- the same lifetime is hidden here
+   |                   |
+   |                   the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+49 |     pub fn borrow(&self) -> Ref<'_, Builder<ArchiveWriter>> {
+   |                                 +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> archive/src/lib.rs:53:23
+   |
+53 |     pub fn borrow_mut(&self) -> RefMut<Builder<ArchiveWriter>> {
+   |                       ^^^^^     ------------------------------ the same lifetime is hidden here
+   |                       |
+   |                       the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+53 |     pub fn borrow_mut(&self) -> RefMut<'_, Builder<ArchiveWriter>> {
+   |                                        +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> frametracer/src/symbolize.rs:41:16
+   |
+41 |     fn display(&self) -> WithoutSymbolizer<Self>;
+   |                ^^^^^     ----------------------- the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+41 |     fn display(&self) -> WithoutSymbolizer<'_, Self>;
+   |                                            +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> frametracer/src/symbolize.rs:53:16
+   |
+53 |     fn display(&self) -> WithoutSymbolizer<Self> {
+   |                ^^^^^     ----------------------- the same lifetime is hidden here
+   |                |
+   |                the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+53 |     fn display(&self) -> WithoutSymbolizer<'_, Self> {
+   |                                            +++
+
+warning: `archive` (lib) generated 2 warnings
+warning: `frametracer` (lib) generated 2 warnings
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/fuzz/board.rs:27:14
+   |
+27 |     unsafe { QEMU_INIT.as_ref() }
+   |              ^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: `#[warn(static_mut_refs)]` on by default
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/fuzz/board.rs:105:26
+    |
+105 |     let qinit = unsafe { QEMU_INIT.take() }.expect("QemuInit is empty");
+    |                          ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/fuzz/board.rs:276:17
+    |
+276 |     if unsafe { QEMU_INIT.replace(qinit) }.is_some() {
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/fuzz/tcg.rs:42:9
+   |
+42 |         TCG_HALT_COND.write(qemu_sys::QemuCond::default());
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/fuzz/tcg.rs:43:34
+   |
+43 |         qemu_sys::qemu_cond_init(TCG_HALT_COND.assume_init_mut());
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/fuzz/tcg.rs:48:30
+   |
+48 |     cpu.halt_cond = unsafe { TCG_HALT_COND.assume_init_mut() };
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/arch/arm/systick.rs:51:14
+   |
+51 |     unsafe { SYSTICK.as_mut().unwrap() }
+   |              ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/arch/arm/systick.rs:322:27
+    |
+322 |         let systick_ptr = SYSTICK.as_mut().unwrap();
+    |                           ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/arch/arm/systick.rs:344:9
+    |
+344 |         SYSTICK.take();
+    |         ^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook.rs:25:14
+   |
+25 |     unsafe { QEMU_CALLBACK.get() }
+   |              ^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/hook.rs:55:17
+   |
+55 |     if unsafe { QEMU_CALLBACK.take() }.is_none() {
+   |                 ^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a shared reference to mutable static
+   --> qemu-rs/src/hook.rs:116:14
+    |
+116 |     unsafe { QEMU_CALLBACK.set(callback) }.or_else(|_| bail!("Failed to set QEMU hook"))?;
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/abort.rs:27:9
+   |
+27 | /         QEMU_CALLBACK
+28 | |             .get()
+   | |__________________^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/basic_block.rs:25:13
+   |
+25 |     let m = BASIC_BLOCK_HOOKS.get_or_init(|| UnsafeCell::new(FxHashSet::default()));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/basic_block.rs:31:13
+   |
+31 |     let m = BASIC_BLOCK_HOOKS_WEIGHTS.get_or_init(|| UnsafeCell::new(FxHashMap::default()));
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/hook/basic_block.rs:92:34
+   |
+92 |             if let Some(hooks) = BASIC_BLOCK_HOOKS.get_mut() {
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/interrupt.rs:22:32
+   |
+22 |               let do_interrupt = DO_INTERRUPT
+   |  ________________________________^
+23 | |                 .as_ref()
+   | |_________________________^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/interrupt.rs:56:17
+   |
+56 |         assert!(DO_INTERRUPT.is_none());
+   |                 ^^^^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a shared reference to mutable static
+  --> qemu-rs/src/hook/interrupt.rs:60:17
+   |
+60 |         assert!(TCG_OPS.is_none());
+   |                 ^^^^^^^^^^^^^^^^^ shared reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/hook/interrupt.rs:62:9
+   |
+62 |         TCG_OPS.as_mut().unwrap()
+   |         ^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> qemu-rs/src/hook/mmio.rs:22:17
+   |
+22 |     fn callback(&self) -> QemuCallbackGuard {
+   |                 ^^^^^     ----------------- the same lifetime is hidden here
+   |                 |
+   |                 the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+22 |     fn callback(&self) -> QemuCallbackGuard<'_> {
+   |                                            ++++
+
+warning: creating a mutable reference to mutable static
+ --> qemu-rs/src/interrupt.rs:9:9
+  |
+9 |         INTERRUPT.push(interrupt);
+  |         ^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+  |
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+  = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/interrupt.rs:35:9
+   |
+35 |         INTERRUPT.clear();
+   |         ^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a mutable reference to mutable static
+  --> qemu-rs/src/interrupt.rs:40:42
+   |
+40 |     while let Some(interrupt) = unsafe { INTERRUPT.pop() } {
+   |                                          ^^^^^^^^^^^^^^^ mutable reference to mutable static
+   |
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> qemu-rs/src/qcontrol.rs:92:26
+   |
+92 |     pub fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock> {
+   |                          ^^^^^                          ----------- the same lifetime is hidden here
+   |                          |
+   |                          the lifetime is elided here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+   |
+92 |     pub fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock<'_>> {
+   |                                                                    ++++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> qemu-rs/src/qcontrol.rs:254:22
+    |
+254 |     fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock> {
+    |                      ^^^^^                          ----------- the same lifetime is hidden here
+    |                      |
+    |                      the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+254 |     fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock<'_>> {
+    |                                                                ++++
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/snapshot.rs:110:9
+    |
+110 | /         LAST_MEMORY_SNAPSHOT
+111 | |             .take()
+    | |___________________^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> qemu-rs/src/snapshot.rs:586:27
+    |
+586 | fn get_dirty_memory(qemu: &mut QemuStateControl) -> Vec<DirtyMemory> {
+    |                           ^^^^^^^^^^^^^^^^^^^^^         ----------- the same lifetime is hidden here
+    |                           |
+    |                           the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+586 | fn get_dirty_memory(qemu: &mut QemuStateControl) -> Vec<DirtyMemory<'_>> {
+    |                                                                    ++++
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/coverage.rs:130:9
+    |
+130 |         COVERAGE_BITMAP.write(RawBitmap(bitmap));
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: creating a shared reference to mutable static
+   --> qemu-rs/src/coverage.rs:137:14
+    |
+137 |     unsafe { COVERAGE_BITMAP.assume_init_ref() }
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: creating a mutable reference to mutable static
+   --> qemu-rs/src/coverage.rs:143:14
+    |
+143 |     unsafe { COVERAGE_BITMAP.assume_init_mut() }
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: mutable references to mutable statics are dangerous; it's undefined behavior if any other pointer to the static is used or if any other reference is created for the static while the mutable reference lives
+
+warning: `qemu-rs` (lib) generated 31 warnings
+warning: unused import: `svd_rs::interrupt`
+ --> peripherals/src/nrf52.rs:1:5
+  |
+1 | use svd_rs::interrupt;
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` on by default
+
+warning: unused imports: `NvicException`, `request_interrupt_injection_imm`, and `request_interrupt_injection`
+  --> peripherals/src/nrf52_radio.rs:13:5
+   |
+13 |     request_interrupt_injection, request_interrupt_injection_imm, Address, Exception, NvicException,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^                      ^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around `if` condition
+   --> peripherals/src/nrf52_radio.rs:172:12
+    |
+172 |         if (direction == 1) {
+    |            ^              ^
+    |
+    = note: `#[warn(unused_parens)]` on by default
+help: remove these parentheses
+    |
+172 -         if (direction == 1) {
+172 +         if direction == 1 {
+    |
+
+warning: unnecessary parentheses around `if` condition
+   --> peripherals/src/nrf52_radio.rs:178:16
+    |
+178 |             if (pdu_length == 0 && pkt_hdr == 0) {
+    |                ^                               ^
+    |
+help: remove these parentheses
+    |
+178 -             if (pdu_length == 0 && pkt_hdr == 0) {
+178 +             if pdu_length == 0 && pkt_hdr == 0 {
+    |
+
+warning: value assigned to `rx_pdu` is never read
+   --> peripherals/src/nrf52_radio.rs:224:21
+    |
+224 |             let mut rx_pdu = "";
+    |                     ^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` on by default
+
+warning: unused variable: `pc`
+   --> peripherals/src/nrf52_radio.rs:919:24
+    |
+919 |     fn step(&mut self, pc: u32, cycles: usize) {
+    |                        ^^ help: if this is intentional, prefix it with an underscore: `_pc`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: unused variable: `cycles`
+   --> peripherals/src/nrf52_radio.rs:919:33
+    |
+919 |     fn step(&mut self, pc: u32, cycles: usize) {
+    |                                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_cycles`
+
+warning: field `reset_called` is never read
+  --> peripherals/src/nrf52.rs:16:5
+   |
+14 | pub struct NRF52 {
+   |            ----- field in this struct
+15 |     pub peripherals: Rc<UnsafeCell<PeripheralManager>>,
+16 |     reset_called: bool,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `NRF52` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` on by default
+
+warning: method `print_channels` is never used
+   --> peripherals/src/nrf52_ppi.rs:420:8
+    |
+284 | impl Ppi {
+    | -------- method in this implementation
+...
+420 |     fn print_channels(&self) {
+    |        ^^^^^^^^^^^^^^
+
+warning: fields `count_tx` and `count_rx` are never read
+   --> peripherals/src/nrf52_radio.rs:310:5
+    |
+301 | pub struct Radio {
+    |            ----- fields in this struct
+...
+310 |     count_tx: u32,       // Count of TX operations
+    |     ^^^^^^^^
+311 |     count_rx: u32,       // Count of RX operations
+    |     ^^^^^^^^
+    |
+    = note: `Radio` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `instance_number` is never read
+  --> peripherals/src/nrf52_rtc.rs:40:5
+   |
+37 | pub struct Rtc {
+   |            --- field in this struct
+...
+40 |     instance_number: u32,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `Rtc` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: field `counter_increment` is never read
+  --> peripherals/src/nrf52_timer.rs:48:5
+   |
+39 | pub struct Timer {
+   |            ----- field in this struct
+...
+48 |     counter_increment: u32,
+   |     ^^^^^^^^^^^^^^^^^
+   |
+   = note: `Timer` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: structure field `TAG` should have a snake case name
+  --> peripherals/src/nrf52_egu.rs:17:5
+   |
+17 |     TAG: String,
+   |     ^^^ help: convert the identifier to snake case: `tag`
+   |
+   = note: `#[warn(non_snake_case)]` on by default
+
+warning: unused `Result` that must be used
+   --> peripherals/src/nrf52_radio.rs:264:17
+    |
+264 |                 memory_write(pkt_buf_addr + (i as u32), *v);
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: this `Result` may be an `Err` variant, which should be handled
+    = note: `#[warn(unused_must_use)]` on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+264 |                 let _ = memory_write(pkt_buf_addr + (i as u32), *v);
+    |                 +++++++
+
+warning: structure field `TAG` should have a snake case name
+  --> peripherals/src/nrf52_rtc.rs:38:5
+   |
+38 |     TAG: String,
+   |     ^^^ help: convert the identifier to snake case: `tag`
+
+warning: structure field `TAG` should have a snake case name
+  --> peripherals/src/nrf52_timer.rs:41:5
+   |
+41 |     TAG: String,
+   |     ^^^ help: convert the identifier to snake case: `tag`
+
+warning: `peripherals` (lib) generated 16 warnings (run `cargo fix --lib -p peripherals` to apply 4 suggestions)
+warning: hiding a lifetime that's elided elsewhere is confusing
+  --> modeling/src/hardware.rs:23:13
+   |
+23 |     fn read(&mut self, context: &InputContext) -> Option<Cow<InputValue>>;
+   |             ^^^^^^^^^ the lifetime is elided here        --------------- the same lifetime is hidden here
+   |
+   = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+   = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+   |
+23 |     fn read(&mut self, context: &InputContext) -> Option<Cow<'_, InputValue>>;
+   |                                                              +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> modeling/src/hardware.rs:127:23
+    |
+127 |     pub fn input_read(&mut self, context: InputContext) -> Option<Cow<InputValue>> {
+    |                       ^^^^^^^^^ the lifetime is elided here       --------------- the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+127 |     pub fn input_read(&mut self, context: InputContext) -> Option<Cow<'_, InputValue>> {
+    |                                                                       +++
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> modeling/src/input.rs:307:13
+    |
+307 |     fn read(&mut self, context: &InputContext) -> Option<Cow<InputValue>> {
+    |             ^^^^^^^^^ the lifetime is elided here        --------------- the same lifetime is hidden here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+help: use `'_` for type paths
+    |
+307 |     fn read(&mut self, context: &InputContext) -> Option<Cow<'_, InputValue>> {
+    |                                                              +++
+
+warning: `modeling` (lib) generated 3 warnings
+warning: hiding a lifetime that's elided elsewhere is confusing
+    --> emulator/src/lib.rs:1027:26
+     |
+1027 |     pub fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock> {
+     |                          ^^^^^                          ----------- the same lifetime is hidden here
+     |                          |
+     |                          the lifetime is elided here
+     |
+     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+     = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+     |
+1027 |     pub fn memory_blocks(&self) -> impl Iterator<Item = MemoryBlock<'_>> {
+     |                                                                    ++++
+
+warning: `emulator` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.08s
+     Running `target/release/hoedur-arm --config target-nxp/config.yml --hook target-nxp/hook.rs --debug fuzz --statistics --archive-dir target-nxp/runs`
+14:28:51 INFO    archive - Creating archive dir at "target-nxp/runs" ...
+14:28:51 WARN    archive - Archive "target-nxp/runs/Hoedur.corpus.tar.zst" already exists
+14:28:51 INFO    archive - Moving old archive from "target-nxp/runs/Hoedur.corpus.tar.zst" to "target-nxp/runs/Hoedur.2.corpus.tar.zst" ...
+14:28:51 INFO    emulator::debug - Exit hook "panic" at [000272f4]
+14:28:51 INFO    emulator::debug - Exit hook "XcvrPanic" at [0001e0dc]
+14:28:51 INFO    emulator::debug - Exit hook "__assertion_failed" at [00022c84]
+14:28:51 INFO    emulator::debug - Exit hook "HardFault_non_semihost" at [0001d418]
+14:28:51 INFO    emulator::debug - Exit hook "DefaultISR" at [000004dc]
+14:28:51 INFO    emulator::debug - Exit hook "_exit" at [00026358]
+14:28:51 INFO    emulator::debug - Debug hook "__assertion_failed" at [00022c84]
+14:28:51 INFO    emulator::ufuzz_feedback - Loaded 4361 canonical U-Fuzz basic blocks from "target-nxp/unique_basic_block_vec_ref.txt"
+14:28:51 INFO    emulator::ufuzz_feedback - U-Fuzz execution feedback enabled: detector UDP 6666, optimizer UDP 9000
+14:28:51 INFO    emulator::hooks::custom - U-Fuzz ZMQ packet mutation is enabled at tcp://127.0.0.1:5555
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x00a46e, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x00a4dc, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x0093c0, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x00a440, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x00a438, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x00a430, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x0221e8, Weight: 0
+14:28:51 INFO    qemu_rs::hook::basic_block - PC: 0x006278, Weight: 0
+14:28:51 INFO    emulator::hooks::custom - Script "target-nxp/hook.rs" added basic block hooks while not in trace-mode, these hooks will not be executed
+14:28:51 INFO    qemu_rs::memory - Loading data into memory 0x0..0x7f400 (0x7f400 bytes) from file at 0x0..0x7f400 (0x7f400 bytes, remaining length 0x3ff bytes) "nxp-ble.bin"
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "CLOCK_InitOsc0" at [00022ae4] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "NV_ReadHWParameters" at [000221e8] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "NV_WriteHWParameters" at [00022250] with [00, 20, 70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "AES_128_Encrypt" at [00020340] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "pfd_read_llh_register" at [0000a430] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "pfd_read_llh_fifo" at [0000a440] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "StackTimer_GetCounterValue" at [0001f734] with [00, 20, 70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "TPM_StartTimer" at [000269f8] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "TPM_StopTimer" at [00026a32] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "TPM_SetupOutputCompare" at [0002387c] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "BOARD_GetMCUUid" at [00024324] with [70, 47]
+14:28:51 INFO    emulator::hooks::custom::common_unix - Patch function "BOARD_GetBatteryLevel" at [00028c6e] with [5c, 20, 70, 47]
+14:28:51 INFO    hoedur::runner - Running until first MMIO read from input ...
+14:28:51 INFO    hoedur::runner - Result: EndOfInput, 1563 basic blocks executed in 0.385 ms, 0 interrupts, read 0 (0 input) MMIO values
+14:28:51 INFO    hoedur::runner - First MMIO read from input found.
+14:28:51 INFO    emulator::ufuzz_feedback - U-Fuzz path fitness: 0 (ordered depth 0/4361, novel 0, session 0)
+14:28:51 INFO    fuzzer::fuzzer - Started plain fuzzing...
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z TX FIFO <============>
+14:28:51 INFO    emulator::hooks::custom - Pkt. Type: Advertising Data (length-prefixed LL buffer load; not yet an on-air ADV PDU)
+14:28:51 INFO    emulator::hooks::custom - Pkt. Addr: 0x200026bc
+14:28:51 INFO    emulator::hooks::custom - Pkt. Length: 1
+14:28:51 INFO    emulator::hooks::custom - Pkt. Bytes: 00
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z TX FIFO <============>
+14:28:51 INFO    emulator::hooks::custom - Pkt. Type: Scan Response Data (length-prefixed LL buffer load; not yet an on-air SCAN_RSP PDU)
+14:28:51 INFO    emulator::hooks::custom - Pkt. Addr: 0x200026bc
+14:28:51 INFO    emulator::hooks::custom - Pkt. Length: 1
+14:28:51 INFO    emulator::hooks::custom - Pkt. Bytes: 00
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z TX FIFO <============>
+14:28:51 INFO    emulator::hooks::custom - Pkt. Type: Advertising Data (length-prefixed LL buffer load; not yet an on-air ADV PDU)
+14:28:51 INFO    emulator::hooks::custom - Pkt. Addr: 0x2000275c
+14:28:51 INFO    emulator::hooks::custom - Pkt. Length: 1
+14:28:51 INFO    emulator::hooks::custom - Pkt. Bytes: 00
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z TX FIFO <============>
+14:28:51 INFO    emulator::hooks::custom - Pkt. Type: Scan Response Data (length-prefixed LL buffer load; not yet an on-air SCAN_RSP PDU)
+14:28:51 INFO    emulator::hooks::custom - Pkt. Addr: 0x2000275c
+14:28:51 INFO    emulator::hooks::custom - Pkt. Length: 1
+14:28:51 INFO    emulator::hooks::custom - Pkt. Bytes: 00
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z TX FIFO <============>
+14:28:51 INFO    emulator::hooks::custom - Pkt. Type: Advertising Data (length-prefixed LL buffer load; not yet an on-air ADV PDU)
+14:28:51 INFO    emulator::hooks::custom - Pkt. Addr: 0x20000f18
+14:28:51 INFO    emulator::hooks::custom - Pkt. Length: 17
+14:28:51 INFO    emulator::hooks::custom - Pkt. Bytes: 1002010603020d18080846534c5f485253
+14:28:51 INFO    emulator::hooks::custom - <============> KW41Z RADIO TX EVENT <============>

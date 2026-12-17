@@ -1,0 +1,6 @@
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/CMSIS/core_cm0plus.h:745:22:NVIC_EnableIRQ	16	static
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/CMSIS/core_cm0plus.h:791:22:NVIC_ClearPendingIRQ	16	static
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/CMSIS/core_cm0plus.h:804:22:NVIC_SetPriority	24	static
+../source/common/ble_controller_task.c:104:13:ControllerTask	16	static
+../source/common/ble_controller_task.c:109:13:ControllerSetBD_ADDR	144	static
+../source/common/ble_controller_task.c:139:13:Controller_TaskInit	8	static

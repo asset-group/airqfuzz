@@ -1,0 +1,16 @@
+../framework/MWSCoexistence/Source/MWS.c:244:13:MWS_Register	0	static
+../framework/MWSCoexistence/Source/MWS.c:286:10:MWS_GetInactivityDuration	0	static
+../framework/MWSCoexistence/Source/MWS.c:317:13:MWS_Acquire	0	static
+../framework/MWSCoexistence/Source/MWS.c:368:13:MWS_Release	0	static
+../framework/MWSCoexistence/Source/MWS.c:408:13:MWS_Abort	0	static
+../framework/MWSCoexistence/Source/MWS.c:432:16:MWS_GetActiveProtocol	0	static
+../framework/MWSCoexistence/Source/MWS.c:450:13:MWS_SignalIdle	0	static
+../framework/MWSCoexistence/Source/MWS.c:489:13:MWS_CoexistenceInit	0	static
+../framework/MWSCoexistence/Source/MWS.c:547:6:MWS_CoexistenceEnable	0	static
+../framework/MWSCoexistence/Source/MWS.c:560:6:MWS_CoexistenceDisable	0	static
+../framework/MWSCoexistence/Source/MWS.c:581:13:MWS_CoexistenceRegister	0	static
+../framework/MWSCoexistence/Source/MWS.c:624:9:MWS_CoexistenceDenyState	0	static
+../framework/MWSCoexistence/Source/MWS.c:646:6:MWS_CoexistenceSetPriority	0	static
+../framework/MWSCoexistence/Source/MWS.c:681:13:MWS_CoexistenceRequestAccess	0	static
+../framework/MWSCoexistence/Source/MWS.c:773:13:MWS_CoexistenceChangeAccess	0	static
+../framework/MWSCoexistence/Source/MWS.c:812:6:MWS_CoexistenceReleaseAccess	0	static

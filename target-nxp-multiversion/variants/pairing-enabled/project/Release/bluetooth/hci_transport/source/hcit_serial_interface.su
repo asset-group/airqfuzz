@@ -1,0 +1,5 @@
+../bluetooth/hci_transport/source/hcit_serial_interface.c:320:20:Hcit_SendMessage	8	static
+../bluetooth/hci_transport/source/hcit_serial_interface.c:331:13:Hcit_RxCallBack	40	static
+../bluetooth/hci_transport/source/hcit_serial_interface.c:179:13:Hcit_Init	24	static
+../bluetooth/hci_transport/source/hcit_serial_interface.c:242:13:Hcit_SendPacket	40	static
+../bluetooth/hci_transport/source/hcit_serial_interface.c:283:13:Hcit_RecvPacket	16	static

@@ -1,0 +1,13 @@
+../framework/FunctionLib/FunctionLib.c:102:6:FLib_MemCpy	8	static
+../framework/FunctionLib/FunctionLib.c:141:6:FLib_MemCpyAligned32bit	12	static
+../framework/FunctionLib/FunctionLib.c:236:6:FLib_MemCpyDir	8	static
+../framework/FunctionLib/FunctionLib.c:267:6:FLib_MemCpyReverseOrder	12	static
+../framework/FunctionLib/FunctionLib.c:304:8:FLib_MemCmp	12	static
+../framework/FunctionLib/FunctionLib.c:348:8:FLib_MemCmpToVal	0	static
+../framework/FunctionLib/FunctionLib.c:382:6:FLib_MemSet	0	static
+../framework/FunctionLib/FunctionLib.c:415:6:FLib_MemInPlaceCpy	8	static
+../framework/FunctionLib/FunctionLib.c:460:6:FLib_MemCopy16Unaligned	0	static
+../framework/FunctionLib/FunctionLib.c:480:6:FLib_MemCopy32Unaligned	0	static
+../framework/FunctionLib/FunctionLib.c:502:6:FLib_MemCopy64Unaligned	0	static
+../framework/FunctionLib/FunctionLib.c:532:6:FLib_AddOffsetToPointer	0	static
+../framework/FunctionLib/FunctionLib.c:547:10:FLib_StrLen	0	static

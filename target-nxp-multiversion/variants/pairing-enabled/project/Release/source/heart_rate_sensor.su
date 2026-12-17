@@ -1,0 +1,11 @@
+../source/heart_rate_sensor.c:320:13:BleApp_Advertise	8	static
+../source/heart_rate_sensor.c:609:13:BatteryMeasurementTimerCallback	8	static
+../source/heart_rate_sensor.c:582:13:TimerMeasurementCallback	16	static
+../source/heart_rate_sensor.c:362:13:BleApp_AdvertisingCallback	16	static
+../source/heart_rate_sensor.c:547:13:AdvertisingTimerCallback	8	static
+../source/heart_rate_sensor.c:516:13:BleApp_GattServerCallback	16	static
+../source/heart_rate_sensor.c:166:6:BleApp_Init	8	static
+../source/heart_rate_sensor.c:176:6:BleApp_Start	8	static
+../source/heart_rate_sensor.c:428:13:BleApp_ConnectionCallback	24	static
+../source/heart_rate_sensor.c:207:6:BleApp_HandleKeys	8	static
+../source/heart_rate_sensor.c:248:6:BleApp_GenericCallback	24	static

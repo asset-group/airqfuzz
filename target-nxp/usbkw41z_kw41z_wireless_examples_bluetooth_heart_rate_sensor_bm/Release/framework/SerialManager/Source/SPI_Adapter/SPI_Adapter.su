@@ -1,0 +1,8 @@
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:107:13:Spi_Init	32	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:916:13:Spi_SetIntState	8	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:615:13:SPIx_ISR	24	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:150:13:Spi_Configure	88	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:297:13:Spi_SyncTransfer	40	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:390:13:Spi_AsyncTransfer	40	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:527:13:Spi_AsyncTransferSlave	32	static
+../framework/SerialManager/Source/SPI_Adapter/SPI_Adapter.c:577:13:Spi_SendDummyByte	24	static

@@ -1,0 +1,2 @@
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/CMSIS/core_cm0plus.h:846:22:NVIC_SystemReset	8	static
+../framework/Reset/Reset.c:39:6:ResetMCU	8	static

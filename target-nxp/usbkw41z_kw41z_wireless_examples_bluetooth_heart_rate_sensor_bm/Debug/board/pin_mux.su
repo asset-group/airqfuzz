@@ -1,0 +1,9 @@
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/drivers/fsl_clock.h:580:20:CLOCK_EnableClock	24	static
+/home/asset/MCUXpresso_24.12.148/workspace/usbkw41z_kw41z_wireless_examples_bluetooth_heart_rate_sensor_bm/drivers/fsl_port.h:321:20:PORT_SetPinMux	24	static
+../board/pin_mux.c:39:6:BOARD_InitPins	8	static
+../board/pin_mux.c:62:6:BOARD_InitButtons	8	static
+../board/pin_mux.c:98:6:BOARD_InitLEDs	8	static
+../board/pin_mux.c:131:6:BOARD_InitRGB	8	static
+../board/pin_mux.c:162:6:BOARD_InitSPI	8	static
+../board/pin_mux.c:197:6:BOARD_InitLPUART	8	static
+../board/pin_mux.c:237:6:BOARD_InitI2C	8	static

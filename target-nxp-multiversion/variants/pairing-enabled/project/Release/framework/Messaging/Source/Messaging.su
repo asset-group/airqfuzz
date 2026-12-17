@@ -1,0 +1,7 @@
+../framework/Messaging/Source/Messaging.c:96:14:ListAddTailMsg	8	static
+../framework/Messaging/Source/Messaging.c:117:14:ListAddHeadMsg	8	static
+../framework/Messaging/Source/Messaging.c:138:14:ListAddPrevMsg	8	static
+../framework/Messaging/Source/Messaging.c:162:7:ListRemoveHeadMsg	8	static
+../framework/Messaging/Source/Messaging.c:185:7:ListGetHeadMsg	8	static
+../framework/Messaging/Source/Messaging.c:220:7:ListGetNextMsg	8	static
+../framework/Messaging/Source/Messaging.c:256:14:ListRemoveMsg	8	static

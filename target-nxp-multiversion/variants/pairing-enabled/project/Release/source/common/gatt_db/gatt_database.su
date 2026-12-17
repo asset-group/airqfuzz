@@ -1,0 +1,2 @@
+../source/common/gatt_db/gatt_database.c:119:13:GattDb_Init	0	static
+../source/common/gatt_db/gatt_database.c:148:10:GattDb_GetIndexOfHandle	8	static

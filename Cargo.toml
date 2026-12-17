@@ -15,6 +15,7 @@ members = [
     "qemu-build",
     "qemu-rs",
     "qemu-sys",
+    "peripherals",
     "scripts/test_python_rust", "scripts/test_rust", "scripts/merge_input"]
 
 [profile.release]

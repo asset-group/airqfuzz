@@ -1,0 +1,13 @@
+../framework/Lists/GenericList.c:70:6:ListInit	0	static
+../framework/Lists/GenericList.c:93:14:ListGetList	0	static
+../framework/Lists/GenericList.c:114:14:ListAddTail	16	static
+../framework/Lists/GenericList.c:158:14:ListAddHead	16	static
+../framework/Lists/GenericList.c:201:21:ListRemoveHead	16	static
+../framework/Lists/GenericList.c:245:21:ListGetHead	0	static
+../framework/Lists/GenericList.c:265:21:ListGetNext	0	static
+../framework/Lists/GenericList.c:285:21:ListGetPrev	0	static
+../framework/Lists/GenericList.c:305:14:ListRemoveElement	16	static
+../framework/Lists/GenericList.c:355:14:ListAddPrevElement	16	static
+../framework/Lists/GenericList.c:401:10:ListGetSize	0	static
+../framework/Lists/GenericList.c:420:10:ListGetAvailable	0	static
+../framework/Lists/GenericList.c:584:14:ListTest	0	static

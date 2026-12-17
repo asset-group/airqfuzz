@@ -1,0 +1,3 @@
+eclipse.preferences.version=1
+ide.use.flashdriver=false
+sdk.paths.pref=/home/asset/emulation/qpfuzzer/target-nxp-multiversion/versions/sdk-2.2.0-usbkw41z_kw41z-ble-1.2.6/sdk\:/home/asset/mcuxpresso/02/SDKPackages

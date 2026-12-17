@@ -1,0 +1,45 @@
+board:
+  init_nsvtor: 0x000000
+
+interrupt:
+  mode: fuzzed
+  trigger:
+    on-infinite-sleep: false
+    interval: 1000
+
+
+memory_maps:
+  - name: mmio
+    address: 0x40000000
+    size: 0x20000000
+    type: mmio
+  - name: ram
+    address: 0x20000000
+    size: 0x100000
+    type: ram
+  - name: mmio
+    address: 0x10000000
+    size: 0x10000000
+    type: mmio
+  - name: scs  # System Control Space (SCS) for NVIC
+    address: 0xE000E000
+    size: 0x1000
+    type: mmio
+  - name: text
+    address: 0x0000000
+    size: 0x7F400
+    type: rom
+    file:
+      path: nxp-ble.bin
+
+
+debug_hooks:
+  - symbol: __assertion_failed
+    type: puts
+
+exit_hooks:
+  - name: DbgConsole_Printf
+    symbol: DbgConsole_Printf
+
+symbols:
+  - nxp-ble.elf

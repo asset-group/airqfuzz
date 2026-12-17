@@ -1,0 +1,11 @@
+../framework/Flash/Internal/Flash_Adapter.c:230:17:NV_ComputeCrcOverHWParameters	16	static
+../framework/Flash/Internal/Flash_Adapter.c:164:17:NV_FlashProgramAdaptation.part.0	40	static
+../framework/Flash/Internal/Flash_Adapter.c:268:6:NV_Init	8	static
+../framework/Flash/Internal/Flash_Adapter.c:296:6:NV_Flash_SetCriticalSection	0	static
+../framework/Flash/Internal/Flash_Adapter.c:315:6:NV_Flash_ClearCriticalSection	0	static
+../framework/Flash/Internal/Flash_Adapter.c:356:10:NV_FlashVerifyErase	16	static
+../framework/Flash/Internal/Flash_Adapter.c:380:10:NV_FlashProgram	8	static
+../framework/Flash/Internal/Flash_Adapter.c:399:10:NV_FlashProgramUnaligned	40	static
+../framework/Flash/Internal/Flash_Adapter.c:467:10:NV_FlashEraseSector	16	static
+../framework/Flash/Internal/Flash_Adapter.c:488:10:NV_ReadHWParameters	16	static
+../framework/Flash/Internal/Flash_Adapter.c:520:10:NV_WriteHWParameters	16	static

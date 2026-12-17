@@ -1,0 +1,2 @@
+../framework/Panic/Source/Panic.c:75:6:panic	0	static
+../framework/Panic/Source/Panic.c:104:28:__assertion_failed	0	static

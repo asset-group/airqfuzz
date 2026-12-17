@@ -1,0 +1,2 @@
+../source/common/ble_controller_task.c:104:13:ControllerTask	8	static
+../source/common/ble_controller_task.c:139:13:Controller_TaskInit	144	static

@@ -1,0 +1,15 @@
+../bluetooth/profiles/heart_rate/heart_rate_service.c:95:13:Hrs_Start	72	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:151:13:Hrs_Stop	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:157:13:Hrs_Subscribe	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:163:13:Hrs_Unsubscribe	8	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:169:13:Hrs_RecordHeartRateMeasurement	48	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:190:13:Hrs_SetContactStatus	48	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:218:13:Hrs_RecordRRInterval	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:237:6:Hrs_ResetExpendedEnergy	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:242:6:Hrs_AddExpendedEnergy	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:254:9:Hrs_ControlPointHandler	24	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:281:20:Hrs_UpdateHrmCharacteristic	56	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:363:13:Hrs_SendNotifications	32	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:386:20:Hrs_GetHrmFlags	24	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:397:20:Hrs_SetHrmFlags	16	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:406:20:Hrs_SetBodyLocation	16	static

@@ -1,0 +1,11 @@
+../framework/TimersManager/Source/TMR_Adapter.c:102:6:StackTimer_Init	16	static
+../framework/TimersManager/Source/TMR_Adapter.c:141:6:StackTimer_Enable	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:151:6:StackTimer_Disable	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:161:10:StackTimer_GetInputFrequency	8	static
+../framework/TimersManager/Source/TMR_Adapter.c:176:10:StackTimer_GetCounterValue	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:186:6:StackTimer_SetOffsetTicks	8	static
+../framework/TimersManager/Source/TMR_Adapter.c:196:6:StackTimer_ClearIntFlag	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:210:6:PWM_Init	24	static
+../framework/TimersManager/Source/TMR_Adapter.c:228:6:PWM_SetChnCountVal	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:238:10:PWM_GetChnCountVal	0	static
+../framework/TimersManager/Source/TMR_Adapter.c:248:6:PWM_StartEdgeAlignedLowTrue	48	static

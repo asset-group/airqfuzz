@@ -1,0 +1,8 @@
+../framework/XCVR/MKW41Z4/ifr_radio.c:244:10:read_resource_ifr	16	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:164:10:read_another_ifr_word	8	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:147:10:read_first_ifr_word	8	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:346:6:store_sw_trim	12	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:375:6:handle_ifr	16	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:483:10:handle_ifr_die_id	8	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:495:10:handle_ifr_die_kw_type	8	static
+../framework/XCVR/MKW41Z4/ifr_radio.c:517:6:dump_ifr	16	static

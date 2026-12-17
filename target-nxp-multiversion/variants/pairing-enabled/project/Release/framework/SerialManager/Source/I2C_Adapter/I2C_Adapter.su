@@ -1,0 +1,9 @@
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:304:13:I2C_ISR	16	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:72:10:I2C_Initialize	48	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:118:10:I2C_InstallRxCalback	0	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:136:10:I2C_InstallTxCalback	0	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:154:10:I2C_MasterSetSpeed	16	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:171:10:I2C_MasterSend	32	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:206:10:I2C_MasterReceive	32	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:241:10:I2C_SlaveSend	24	static
+../framework/SerialManager/Source/I2C_Adapter/I2C_Adapter.c:270:10:I2C_SlaveReceive	24	static

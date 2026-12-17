@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?debugstack-directory version="1.0"?>
+<directory xmlns:xi="http://www.w3.org/2001/XInclude">
+   <xi:include href="file:/home/asset/emulation/qpfuzzer/target-nxp-multiversion/build/workspace/.mcuxpressoide_packages_support/MKW41Z512xxx4_support/KW4x_dir_part.xml"/>
+</directory>

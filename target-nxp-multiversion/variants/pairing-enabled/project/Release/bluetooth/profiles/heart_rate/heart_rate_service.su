@@ -1,0 +1,10 @@
+../bluetooth/profiles/heart_rate/heart_rate_service.c:123:13:Hrs_Start	72	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:179:13:Hrs_Stop	0	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:185:13:Hrs_Subscribe	0	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:191:13:Hrs_Unsubscribe	0	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:197:13:Hrs_RecordHeartRateMeasurement	88	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:218:13:Hrs_SetContactStatus	40	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:246:13:Hrs_RecordRRInterval	8	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:265:6:Hrs_ResetExpendedEnergy	0	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:270:6:Hrs_AddExpendedEnergy	8	static
+../bluetooth/profiles/heart_rate/heart_rate_service.c:282:9:Hrs_ControlPointHandler	0	static

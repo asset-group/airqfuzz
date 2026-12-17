@@ -1,0 +1,72 @@
+board:
+  init_nsvtor: 0x000000
+
+interrupt:
+  # Radio_0_IRQn must only be raised after an enabled modeled radio event sets a
+  # pending LL status bit. Fixed periodic injection was useful for discovering
+  # the ISR path, but it generated impossible radio completions during startup
+  # and cryptographic initialization. Keep generic injection disabled until the
+  # BTLE scheduler/status model can assert exception 0x28 causally.
+  mode: disabled
+  trigger:
+    on-infinite-sleep: false
+    interval: 5000
+  allowlist:
+    - 0x28
+
+
+memory_maps:
+  - name: mmio
+    address: 0x40000000
+    size: 0x20000000
+    type: mmio
+  - name: ram
+    address: 0x20000000
+    size: 0x100000
+    type: ram
+  - name: mmio
+    address: 0x10000000
+    size: 0x10000000
+    type: mmio
+  - name: scs  # System Control Space (SCS) for NVIC
+    address: 0xE000E000
+    size: 0x1000
+    type: mmio
+  - name: text
+    address: 0x0000000
+    size: 0x7F400
+    type: rom
+    file:
+      path: nxp-ble.bin
+
+exit_hooks:
+  # The SDK compiles panic() as a no-op because gUsePanic_c is zero, but every
+  # caller still represents a semantic fatal condition such as task/event
+  # allocation failure or an advertising command failure.
+  - name: panic
+    symbol: panic
+
+  # XCVR radio initialization calls this only after detecting an invalid radio
+  # identity/configuration. It either dispatches the registered panic callback
+  # or enters an infinite loop.
+  - name: XcvrPanic
+    symbol: XcvrPanic
+
+  # HardFault_Handler intentionally recovers from semihosting BKPT 0xAB. Hook
+  # only the non-semihost infinite-loop block at function offset 0x1c so normal
+  # semihost recovery is not reported as a firmware crash.
+  - name: HardFault_non_semihost
+    symbol: HardFault_Handler
+    offset: 0x1c
+
+  # All unimplemented peripheral IRQ aliases resolve to this self-loop. Reaching
+  # it means firmware entered an interrupt for which no real handler was installed.
+  - name: DefaultISR
+    symbol: DefaultISR
+
+  # The embedded C runtime's final termination sink is an unconditional loop.
+  - name: _exit
+    symbol: _exit
+
+symbols:
+  - nxp-ble.elf

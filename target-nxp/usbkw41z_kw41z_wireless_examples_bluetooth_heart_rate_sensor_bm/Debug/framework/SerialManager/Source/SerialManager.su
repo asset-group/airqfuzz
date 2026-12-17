@@ -1,0 +1,14 @@
+../framework/SerialManager/Source/SerialManager.c:345:6:SerialManager_Init	8	static
+../framework/SerialManager/Source/SerialManager.c:466:16:Serial_InitInterface	24	static
+../framework/SerialManager/Source/SerialManager.c:647:16:Serial_AsyncWrite	32	static
+../framework/SerialManager/Source/SerialManager.c:750:16:Serial_SyncWrite	24	static
+../framework/SerialManager/Source/SerialManager.c:823:16:Serial_Read	32	static
+../framework/SerialManager/Source/SerialManager.c:907:16:Serial_RxBufferByteCount	24	static
+../framework/SerialManager/Source/SerialManager.c:949:16:Serial_SetRxCallBack	32	static
+../framework/SerialManager/Source/SerialManager.c:981:16:Serial_SetBaudRate	24	static
+../framework/SerialManager/Source/SerialManager.c:1056:16:Serial_Print	24	static
+../framework/SerialManager/Source/SerialManager.c:1089:16:Serial_PrintHex	32	static
+../framework/SerialManager/Source/SerialManager.c:1159:16:Serial_PrintDec	16	static
+../framework/SerialManager/Source/SerialManager.c:1205:16:Serial_EnableLowPowerWakeup	24	static
+../framework/SerialManager/Source/SerialManager.c:1258:16:Serial_DisableLowPowerWakeup	24	static
+../framework/SerialManager/Source/SerialManager.c:1311:8:Serial_IsWakeUpSource	24	static

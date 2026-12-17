@@ -1,0 +1,6 @@
+../framework/MemManager/Source/MemManager.c:155:13:MEM_Init	32	static
+../framework/MemManager/Source/MemManager.c:239:10:MEM_GetAvailableBlocks	16	static
+../framework/MemManager/Source/MemManager.c:288:7:MEM_BufferAllocWithId	24	static
+../framework/MemManager/Source/MemManager.c:390:13:MEM_BufferFree	16	static
+../framework/MemManager/Source/MemManager.c:486:10:MEM_BufferGetSize	0	static
+../framework/MemManager/Source/MemManager.c:762:10:MEM_WriteReadTest	40	static

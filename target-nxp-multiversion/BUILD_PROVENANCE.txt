@@ -1,0 +1,63 @@
+Build date: 2026-09-25
+Target: USB-KW41Z MKW41Z512xxx4 bare-metal Bluetooth Heart Rate Sensor
+MCUXpresso SDK: 2.2.0 (KSDK220)
+Bluetooth middleware: 1.2.6
+Connectivity Framework: 5.3.6
+
+SDK archive SHA-256:
+e5ffdd6a838e613950dffcfda0bea2cc94e6409725af593320cc1978a81b4413
+
+BLE controller library SHA-256:
+9921e4e469040c518d383c8c4c51213b26e0c28db224cc50b37bfe39d5c211e9
+
+BLE peripheral host library SHA-256:
+bc910a73a7a95d7f806304558787078aa9c40e7b6ef4db50855acb0534fd7060
+
+Application compiler:
+Arm GNU Toolchain 13.2.rel1 / GCC 13.2.1 supplied with MCUXpresso IDE 24.12.148
+
+Precompiled wireless library compiler metadata:
+IAR ANSI C/C++ Compiler V8.22.2.15995 for ARM
+
+Build method:
+The current MCUXpresso headless importer rejected the historical example XML
+before project generation. The existing USB-KW41Z Heart Rate Sensor project was
+therefore used only as build-system metadata. All 206 application sources,
+headers, linker files, device files, framework files, and static libraries were
+replaced with files from SDK 2.2.0. I2C and SPI adapter source directories that
+were present only in the newer build template were excluded from compilation.
+The final compile and link log contains only the versioned project include and
+library paths.
+
+ELF:
+target-nxp-multiversion/nxp-ble.elf
+SHA-256: e010b102970f2a226da3dc75386977e64519ef1309041d646dab08c7fecccd6b
+Size: 1353924 bytes
+
+BIN:
+target-nxp-multiversion/nxp-ble.bin
+SHA-256: 939daf18836a8f5fcf869a89cd82ed9534f7290332d14e7de4f6619d51875639
+Size: 522239 bytes
+
+ELF memory usage:
+text=141316 data=9863 bss=16616 total=167795
+
+Firmware vectors:
+Initial SP: 0x20018000
+Reset: 0x00000494
+NMI: 0x0001ebbc
+HardFault: 0x0001b460
+SVCall: 0x000004e8
+PendSV: 0x000004ec
+
+Important symbol addresses:
+Radio_0_IRQHandler: 0x000004dc
+ll_load_packet_to_fifo: 0x00001896
+ll_handle_adv_intr: 0x00001b30
+ll_handle_set_advertise_enable: 0x00001d4e
+main_task: 0x0001aae8
+BleApp_Start: 0x0001b29c
+XcvrPanic: 0x0001b55c
+main: 0x0001d0c8
+BleApp_Init: 0x0002076e
+

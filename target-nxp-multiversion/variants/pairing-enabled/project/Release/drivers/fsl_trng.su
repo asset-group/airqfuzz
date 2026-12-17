@@ -1,0 +1,4 @@
+../drivers/fsl_trng.c:1239:10:TRNG_GetDefaultConfig	0	static
+../drivers/fsl_trng.c:1515:10:TRNG_Init	16	static
+../drivers/fsl_trng.c:1559:6:TRNG_Deinit	0	static
+../drivers/fsl_trng.c:1584:10:TRNG_GetRandomData	40	static

@@ -1,0 +1,26 @@
+[package]
+name = "peripherals"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+
+
+[dependencies]
+log = "0.4.17"
+strum = { version = "0.27", features = ["derive"] }
+strum_macros = "0.27"
+named = "0.1.0"
+endiannezz = "0.6.5"
+anyhow = "1.0.71"
+qemu-rs = { path = "../qemu-rs" }
+pyo3 = {version = "0.22.3", features = ["auto-initialize"]}
+svd-rs = "0.14.12"
+svd-parser = "0.14.9"
+serde = { version = "1.0", features = ["derive"] }
+
+
+[dev-dependencies]
+ctor = "0.4.1"
+env_logger = "0.11.8"
+pretty_assertions = "1.4.1"

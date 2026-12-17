@@ -1,0 +1,2 @@
+../source/common/ble_host_tasks.c:56:13:Ble_HostTaskInit	8	static
+../source/common/ble_host_tasks.c:94:13:Host_Task	16	static

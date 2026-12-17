@@ -1,0 +1,2 @@
+../bluetooth/profiles/device_info/device_info_service.c:92:13:Dis_Start	56	static
+../bluetooth/profiles/device_info/device_info_service.c:126:13:Dis_Stop	0	static

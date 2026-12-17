@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns3:Report xmlns:ns2="http://www.example.org/report/" xmlns:ns3="com.nxp.mcuxpresso.headless.xml" date="2026/09/25 11:52:40" command="example.build" version="MCUXpresso IDE command line tool:  Copyright 2006-2024 NXP. MCUXpresso IDE v24.12 [Build 148] [2025-01-10]">
+    <property key="use.io.console" value="false"/>
+    <property key="clean.workspace" value="true"/>
+    <property key="generate.part.xml" value="false"/>
+    <property key="build.all" value="false"/>
+    <property key="project.build.log" value="true"/>
+    <property key="use.semihost.hardfault.handler" value="true"/>
+    <property key="sdk.name" value="SDK_2.x_USB-KW41Z"/>
+    <property key="refresh.part.support" value="true"/>
+    <property key="sdk.location" value="/home/asset/emulation/qpfuzzer/target-nxp-multiversion/versions/sdk-2.2.0-usbkw41z_kw41z-ble-1.2.6/sdk"/>
+    <property key="build.config" value="release"/>
+    <property key="manifest.versions" value="head"/>
+    <property key="project.build" value="true"/>
+    <property key="use.other.files" value="true"/>
+    <property key="report.file" value="/home/asset/emulation/qpfuzzer/target-nxp-multiversion/build/sdk-2.2.0-heart-rate-sensor-report.xml"/>
+    <property key="board.id" value="usbkw41z_kw41z"/>
+    <property key="nature" value="org.eclipse.cdt.core.cnature"/>
+    <property key="remove.freestanding" value="false"/>
+    <property key="standalone" value="true"/>
+    <property key="library.type" value="default"/>
+    <property key="indexer" value="false"/>
+    <property key="use.internal.flashdriver" value="false"/>
+    <property key="skip.default" value="true"/>
+    <property key="verbose" value="true"/>
+    <property key="disable.linked.projects" value="false"/>
+    <property key="example.xml" value="/home/asset/emulation/qpfuzzer/target-nxp-multiversion/versions/sdk-2.2.0-usbkw41z_kw41z-ble-1.2.6/sdk/boards/usbkw41z_kw41z/wireless_examples/bluetooth/heart_rate_sensor/bm/example.xml"/>
+    <property key="use.all.templates" value="false"/>
+    <section name="Manifest: SDK_2.x_USB-KW41Z" type="info" id="SDK_2.x_USB-KW41Z">
+        <section name="Board: usbkw41z_kw41z" type="info" id="usbkw41z_kw41z">
+            <section name="SDK_2.x_USB-KW41Z" type="error">
+                <paragraph>
+                    <content>ERROR: Validation errors for example '/home/asset/emulation/qpfuzzer/target-nxp-multiversion/versions/sdk-2.2.0-usbkw41z_kw41z-ble-1.2.6/sdk/boards/usbkw41z_kw41z/wireless_examples/bluetooth/heart_rate_sensor/bm/example.xml': xml is not valid against any schema version
+</content>
+                </paragraph>
+            </section>
+        </section>
+    </section>
+    <result entry="Projects : 0"/>
+    <result entry="Successfully created : 0"/>
+    <result entry="Projects not created : 0"/>
+    <result entry="Successfully built : 0"/>
+    <result entry="Projects not built : 0"/>
+    <result entry="SDK_2.x_USB-KW41Z" errors="1" warnings="0"/>
+    <result entry="Total Errors/Warnings" errors="1" warnings="0"/>
+</ns3:Report>

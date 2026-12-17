@@ -1,0 +1,9 @@
+../framework/RNG/Source/RNG.c:411:13:TRNG_ISR	0	static
+../framework/RNG/Source/RNG.c:261:6:RNG_GetRandomNo.part.0	16	static
+../framework/RNG/Source/RNG.c:127:9:RNG_Init	104	static
+../framework/RNG/Source/RNG.c:211:9:RNG_HwGetRandomNo	16	static
+../framework/RNG/Source/RNG.c:261:6:RNG_GetRandomNo	8	static
+../framework/RNG/Source/RNG.c:279:6:RNG_SetPseudoRandomNoSeed	8	static
+../framework/RNG/Source/RNG.c:309:9:RNG_GetPseudoRandomNo	128	static
+../framework/RNG/Source/RNG.c:377:10:RND_u32GetRand256	16	static
+../framework/RNG/Source/RNG.c:395:10:RND_u32GetRand	24	static

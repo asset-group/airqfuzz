@@ -1,0 +1,8 @@
+../framework/Keyboard/Source/Keyboard.c:1091:6:Switch_Press_ISR	16	static
+../framework/Keyboard/Source/Keyboard.c:630:13:KeyScan	24	static
+../framework/Keyboard/Source/Keyboard.c:460:6:KBD_Deinit	8	static
+../framework/Keyboard/Source/Keyboard.c:912:6:KBD_Init	8	static
+../framework/Keyboard/Source/Keyboard.c:996:8:KBD_IsWakeUpSource	8	static
+../framework/Keyboard/Source/Keyboard.c:1024:6:KBD_PrepareEnterLowPower	0	static
+../framework/Keyboard/Source/Keyboard.c:1049:6:KBD_PrepareExitLowPower	0	static
+../framework/Keyboard/Source/Keyboard.c:1070:6:KBD_SwitchPressedOnWakeUp	8	static

@@ -26,3 +26,4 @@ serde = { version = "1.0.162", features = ["derive", "rc"] }
 serde_yaml = "0.8.26"
 tar = "0.4.38"
 tempfile = "3.5.0"
+peripherals = { path = "../peripherals" }

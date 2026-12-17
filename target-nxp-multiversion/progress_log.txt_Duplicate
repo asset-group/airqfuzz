@@ -1,0 +1,146 @@
+2026-09-25 - SDK 2.2.0 emulation bring-up started
+
+- Target firmware: MCUXpresso SDK 2.2.0 USB-KW41Z BLE heart-rate-sensor bare-metal image.
+- Milestone: preserve real firmware execution through advertising, CONNECT_REQ,
+  data-channel control traffic, ATT MTU exchange, and SMP pairing response.
+- Isolation rule: target-nxp and shared emulator/peripheral/common files remain
+  unchanged during initial bring-up. Any proposed shared change will be reported
+  before it is made and regression-tested against target-nxp/input-217.bin.
+- Created target-local config.yml, hook.rs, run script, and copied the canonical
+  input-217.bin only as an initial deterministic replay seed.
+- Remapped only firmware-version-specific hardware substitutions: RSIM radio
+  identity acceptance, two XCVR TSM completion waits, neutral DCOC sample, two
+  MCG clock-state waits, and application BLE auto-start.
+- Removed two patches that do not apply to SDK 2.2.0: ll_send_pdu has no direct
+  BLE_ARB_CTRL dependency, and bare-metal TMR_Task already exits each iteration.
+- First configuration attempt showed SDK 2.2.0 has no __assertion_failed symbol.
+  Removed only that nonexistent debug/exit hook after confirming panic,
+  XcvrPanic, HardFault_Handler+0x1c, DefaultISR, and _exit are present. The
+  pre-edit configuration is preserved as config.yml_Duplicate.
+- The first unrestricted replay executed 1,466 basic blocks but reached sleep
+  before any MMIO input or advertising event. Added trace-only, target-local
+  startup milestones to identify the precise firmware stage. The pre-edit hook
+  and progress log are preserved as hook.rs_Duplicate and
+  progress_log.txt_Duplicate. These callbacks are observational only.
+- The first milestone trace reached main and hardware_init, but not main_task.
+  Added finer trace-only milestones around BOARD_BootClockRUN and its clock
+  configuration calls. No new patch or shared-code change was made.
+- The clock-function trace showed BOARD_BootClockRUN was not entered. Added
+  trace-only internal hardware_init block markers for SMC, PMC, PORT clocks,
+  DMA clocks, and the board-clock call site.
+- Internal tracing reached the first SMC.PMPROT read at 0x4007E000. This is the
+  expected first fuzz-controlled MMIO context, not a firmware hang. The copied
+  input-217.bin belongs to the newer firmware's PC-context map and therefore
+  cannot supply SDK 2.2.0's first read. Added fuzz-nxp-multiversion.sh to build
+  a native SDK 2.2.0 corpus without importing or modifying target-nxp.
+- Ten minutes of native exploration produced 235 saved inputs and repeatedly
+  reached ADV_IND, CONNECT_REQ, and EMPTY_PDU. input-4660.bin was the deepest
+  replay at 43,492,045 basic blocks.
+- Comparison with the working firmware found three target-local FIFO return
+  address classifiers still pointed at the newer SDK. Remapped advertising data
+  0x8FCE->0x804E, scan response 0x8FEA->0x806A, and connection TX payload
+  0x940A->0x8482. These classify firmware-created writes only and do not alter
+  packet construction or controller decisions.
+
+2026-09-28 - Full data-channel milestones
+
+- Stage-2 exploration with the corrected SDK 2.2.0 hook reached the complete
+  protocol sequence through ATT_EXCHANGE_MTU_RSP and the firmware-authentic
+  SM_PAIRING_FAILED_0x05. The default application compiles with
+  gAppUsePairing_d=0, so Pairing Failed reason 0x05 is its correct response.
+- Saved timeout/input-2246.bin as
+  good_input/input-sdk220-default-full-path.bin and made it the default input
+  for run-input-nxp-multiversion.sh.
+- Created an isolated pairing-enabled variant that changes only
+  gAppUsePairing_d from 0 to 1 at build time. The downloaded/default project,
+  default ELF/BIN, target-nxp, and all shared emulator files remain unchanged.
+- Pairing-variant exploration reached the requested SM_PAIRING_RSP repeatedly.
+  Ranked input-547.bin highest at 39,927,571 basic blocks and saved it as
+  variants/pairing-enabled/good_input/input-547-sm-pairing-rsp.bin.
+- The pairing variant is validated through Pairing Response only. The existing
+  AES hardware-leaf bypass is not sufficient for Pairing Confirm or encrypted
+  traffic and must be replaced by a faithful LTC AES model before those stages.
+- Removed the temporary active startup/basic-block milestone probes from both
+  steady-state hooks after diagnosis. The dormant commented reference markers
+  remain, matching the target-nxp hook style without adding fuzzing log overhead.
+
+2026-09-28 - Separate normal and U-Fuzz hooks
+
+- Preserved the validated SDK 2.2.0 normal-emulation implementation as
+  hook_without_fuzzer.rs. It contains no enable_ufuzz_feedback or
+  zmq_transmit_receive calls and therefore does not require the U-Fuzz server.
+- Converted hook.rs into the U-Fuzz version using the same communication flow as
+  target-nxp/hook.rs: ZMQ tcp://127.0.0.1:5555, event 00 for peripheral TX,
+  event 01 for central RX, packet type 0 for advertising-channel packets, and
+  packet type 1 for data-channel packets.
+- Enabled run-level path/crash/exit-hook feedback through the existing UDP
+  implementation, using the target-specific reference file
+  target-nxp-multiversion/unique_basic_block_vec_ref.txt.
+- Updated run-input-nxp-multiversion.sh to select hook_without_fuzzer.rs.
+  fuzz-nxp-multiversion.sh continues to select hook.rs.
+- Generated the SDK 2.2.0 canonical execution-path reference from the normal
+  hook and good input. unique_basic_block_vec_ref.txt contains 3,938 unique
+  basic-block addresses for U-Fuzz path-distance feedback.
+- Replayed run-input-nxp-multiversion.sh with the normal hook and confirmed it
+  still reaches ATT_EXCHANGE_MTU_RSP and the firmware-authentic
+  SM_PAIRING_FAILED_0x05 without attempting ZMQ or UDP communication.
+- Performed one end-to-end U-Fuzz integration test with the airqfuzz Docker
+  container. The hook connected to tcp://127.0.0.1:5555, exchanged advertising
+  and data-channel packets, and received mutated LL_VERSION, LL_FEATURE,
+  LL_LENGTH, and ATT MTU packets from the fuzzer.
+- A malformed mutated ATT packet declared a 204-byte BLE payload while carrying
+  only 8 bytes. The existing shared Scapy conversion path consequently raised a
+  ValueError in emulator/src/hooks/custom/common_unix.rs. This is a harness-side
+  malformed-input handling issue, not a firmware crash. No shared source was
+  changed; hardening that parser must be reviewed before editing shared code
+  used by both target-nxp firmware versions.
+
+2026-09-28 - Repeated replay performance fix
+
+- Diagnosed the long pause after `Running input` in
+  run-input-nxp-multiversion-loop.sh. Unlike the normal replay script, the loop
+  passed `--trace`, whose CLI definition hooks every basic block and has a huge
+  performance impact. This instrumentation is unnecessary for repeated BLE
+  milestone replay and does not alter the modeled firmware behavior.
+- Removed only `--trace`; retained `--debug` because custom Rust hooks require
+  debug mode. Also made the loop use its existing default-capable `INPUT`
+  variable and quoted the config, hook, and input paths. The original script is
+  preserved as run-input-nxp-multiversion-loop.sh_Duplicate.
+- Removed per-iteration Cargo startup as a secondary source of delay and noisy
+  repeated compiler warnings. The script now builds hoedur-arm once, exports the
+  release directory for libqemu-system-arm.release.so resolution, and executes
+  target/release/hoedur-arm directly for every replay iteration.
+- Corrected the direct executable invocation by removing Cargo's standalone
+  `--` argument separator. That separator is required by `cargo run` but becomes
+  an invalid end-of-options marker when invoking hoedur-arm itself, preventing
+  `--config`, `--debug`, and `--hook` from being parsed as Hoedur options.
+- Validated the corrected loop outside the restricted command sandbox for 90
+  seconds. It completed 52 consecutive full-path replays; every completed run
+  reached ATT_EXCHANGE_MTU_RSP and SM_PAIRING_FAILED_0x05. Firmware execution
+  took approximately 0.35-0.40 seconds per run, followed by the configured
+  one-second inter-run sleep. The timeout status 124 was expected because the
+  loop is intentionally infinite.
+
+2026-09-28 - U-Fuzz session limit extended to 48 hours
+
+- Confirmed Docker `/home/user/U-Fuzz/src/ble_realtime_fuzzer.cpp` selects
+  `configs/ble_config.json` through `CONFIG_FILE_PATH`.
+- The active configuration was set to `MaxTimeMinutes: 1440`, which is 24 hours
+  rather than 12 hours. Updated it to `2880` minutes, exactly 48 hours, while
+  retaining `StopOnMaxTimeMinutes: true` and `StopOnMaxIterations: false`.
+- Preserved the previous Docker configuration as
+  `/home/user/U-Fuzz/configs/ble_config.json_Duplicate` and validated the edited
+  JSON successfully. No U-Fuzz rebuild is required because the file is loaded
+  at startup; a currently running `ble_realtime_fuzzer` must be restarted to
+  read the new limit.
+
+2026-10-02 - U-Fuzz Wireshark capture exported
+
+- Confirmed `src/ble_realtime_fuzzer.cpp` writes the saved Wireshark stream to
+  Docker path `/home/user/U-Fuzz/logs/wifi_ap/coap.pcapng` through the
+  `CAPTURE_FILE` definition.
+- Verified the U-Fuzz engine was stopped before copying so the capture would not
+  be modified or overwritten during export. The fuzzer was not restarted.
+- Copied the completed capture to `target-nxp-multiversion/coap.pcapng`.
+  The file is a pcapng version 1.0 capture, size 193,069,876 bytes, with SHA-256
+  `a3c04cbbb2009b94176c8dde0549650feed4dde8127c8ce09f8d2919c257c9d9`.

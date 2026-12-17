@@ -1,0 +1,8 @@
+../source/common/ble_conn_manager.c:76:6:BleConnManager_GenericEvent	144	static
+../source/common/ble_conn_manager.c:116:6:BleConnManager_GapDualRoleConfig	8	static
+../source/common/ble_conn_manager.c:129:6:BleConnManager_GapPeripheralConfig	8	static
+../source/common/ble_conn_manager.c:141:6:BleConnManager_GapCentralConfig	8	static
+../source/common/ble_conn_manager.c:150:6:BleConnManager_GapPeripheralEvent	8	static
+../source/common/ble_conn_manager.c:314:6:BleConnManager_GapCentralEvent	8	static
+../source/common/ble_conn_manager.c:440:13:BleConnManager_EnablePrivacy	0	static
+../source/common/ble_conn_manager.c:456:13:BleConnManager_DisablePrivacy	0	static

@@ -1,0 +1,6 @@
+../board/clock_config.c:74:13:CLOCK_CONFIG_FllStableDelay	0	static
+../board/clock_config.c:132:6:BOARD_RfOscInit	16	static
+../board/clock_config.c:175:6:BOARD_InitOsc0	16	static
+../board/clock_config.c:191:6:BOARD_InitBootClocks	0	static
+../board/clock_config.c:256:6:BOARD_BootClockRUN	32	static
+../board/clock_config.c:334:6:BOARD_BootClockVLPR	8	static

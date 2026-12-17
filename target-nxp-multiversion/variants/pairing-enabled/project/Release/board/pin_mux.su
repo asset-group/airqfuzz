@@ -1,0 +1,7 @@
+../board/pin_mux.c:67:6:BOARD_InitPins	0	static
+../board/pin_mux.c:90:6:BOARD_InitButtons	0	static
+../board/pin_mux.c:126:6:BOARD_InitLEDs	8	static
+../board/pin_mux.c:159:6:BOARD_InitRGB	0	static
+../board/pin_mux.c:190:6:BOARD_InitSPI	0	static
+../board/pin_mux.c:225:6:BOARD_InitLPUART	0	static
+../board/pin_mux.c:265:6:BOARD_InitI2C	12	static

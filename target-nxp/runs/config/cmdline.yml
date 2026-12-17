@@ -1,0 +1,11 @@
+---
+- target/release/hoedur-arm
+- "--config"
+- target-nxp/config.yml
+- "--hook"
+- target-nxp/hook.rs
+- "--debug"
+- fuzz
+- "--statistics"
+- "--archive-dir"
+- target-nxp/runs
