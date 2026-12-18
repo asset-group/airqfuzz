@@ -6,7 +6,7 @@ As of today, 4 new CVEs in Nordic Zephyr stack have been assigned: *CVE-2025-128
 
 
 <p align="center">
-  <img src="figs/Overview_Update_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
+  <img src="figs/Overview_new_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
 </p>
 
 ---
