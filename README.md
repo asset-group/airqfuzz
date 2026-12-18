@@ -3,7 +3,7 @@
 An emulation-based, directed fuzzing framework that automatically discovers vulnerabilities deep into the wireless protocol implementation of bare-metal firmware. We evaluate **aIRQFuzz** on two distinct targets (BLE and Zigbee) to demonstrate both its effectiveness and its extensibility. aIRQFuzz opens possibilities for emulation-based and stateful fuzzing of complex wireless protocols.
 
 <p align="center">
-  <img src="figs/Overview_Update_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
+  <img src="figs/Overview_new_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
 </p>
 
 
