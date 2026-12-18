@@ -6,7 +6,7 @@ As of today, 4 new CVEs in Nordic Zephyr stack have been assigned: *CVE-2025-128
 
 
 <p align="center">
-  <img src="figs/Overview_Update_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
+  <img src="/figs/Overview_new_page-0001.jpg" alt="aIRQFuzz Overview and Design" width="800">
 </p>
 
 ---
@@ -14,7 +14,7 @@ As of today, 4 new CVEs in Nordic Zephyr stack have been assigned: *CVE-2025-128
 
 **Table of Contents**
 
-- [🚀 aIRQFuzz (NXP KW41Z BLE) - QEMU Directed Firmware Protocol Fuzzer](#-airqfuzz-ble---qemu-directed-firmware-protocol-fuzzer)
+- [🚀 aIRQFuzz QEMU Directed Firmware Protocol Fuzzer](#-airqfuzz-nxp---qemu-directed-firmware-protocol-fuzzer)
   - [📋 1. Software Environment](#-1-software-environment)
   - [⏩ 2. Initial Compilation](#-2-initial-compilation)
   - [🔀 3. Running Emulation Exploration](#-3-running-emulation-exploration)
@@ -249,156 +249,13 @@ To this day, aIRQFUZZ has found 22 potential crashes in the BLE implementation o
 
 
 ## 6.2. Available Exploits
-| Vulnerability | Firmware version | Exploit |
-| --- | --- | --- |
-| LLID = 0 crash | NXP KW41Z SDK 2.2.0 (BLE middleware 1.2.6) | [llid_nxp_blx.cpp](./target-nxp-multiversion/ble_exploit_multiversion/llid_nxp_blx.cpp) |
-| t1_9_sent_exchange_mtu_request_client_rx_mtu_247 | [t1_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t1_10_ll_version_ind | [t1_10_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_10_ll_version_ind.cpp) |
-| t1_11_ll_version_ind | [t1_11_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_11_ll_version_ind.cpp) |
-| t1_12_ll_feature_req | [t1_12_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_12_ll_feature_req.cpp) |
-| t1_13_ll_feature_req | [t1_13_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_13_ll_feature_req.cpp) |
-| t1_14_ll_length_req | [t1_14_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_14_ll_length_req.cpp) |
-| t1_24_ll_feature_req | [t1_24_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_24_ll_feature_req.cpp) |
-| t1_26_connect_ind | [t1_26_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_26_connect_ind.cpp) |
-| t1_27_connect_ind | [t1_27_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_27_connect_ind.cpp) |
-| t1_28_connect_ind | [t1_28_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_28_connect_ind.cpp) |
-| t1_29_connect_ind | [t1_29_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_29_connect_ind.cpp) |
-| t2_1_ll_version_ind | [t2_1_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_1_ll_version_ind.cpp) |
-| t2_1_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_1_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_1_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_4_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_4_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_4_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_5_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_5_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_5_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_6_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_7_ll_length_req | [t2_7_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_7_ll_length_req.cpp) |
-| t2_7_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_7_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_7_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_8_ll_length_req | [t2_8_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_8_ll_length_req.cpp) |
-| t2_8_ll_version_ind | [t2_8_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_8_ll_version_ind.cpp) |
-| t2_9_ll_length_req | [t2_9_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_9_ll_length_req.cpp) |
-| t2_9_ll_version_ind | [t2_9_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_9_ll_version_ind.cpp) |
-| t2_9_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_10_ll_length_req | [t2_10_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_10_ll_length_req.cpp) |
-| t2_10_ll_version_ind | [t2_10_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_10_ll_version_ind.cpp) |
-| t2_11_ll_feature_req | [t2_11_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_11_ll_feature_req.cpp) |
-| t2_11_ll_length_req | [t2_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_11_ll_length_req.cpp) |
-| t2_11_ll_version_ind | [t2_11_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_11_ll_version_ind.cpp) |
-| t2_12_ll_feature_req | [t2_12_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_12_ll_feature_req.cpp) |
-| t2_12_ll_length_req | [t2_12_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_12_ll_length_req.cpp) |
-| t2_13_ll_feature_req | [t2_13_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_13_ll_feature_req.cpp) |
-| t2_13_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_13_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_13_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_14_ll_feature_req | [t2_14_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_14_ll_feature_req.cpp) |
-| t2_14_ll_length_req | [t2_14_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_14_ll_length_req.cpp) |
-| t2_14_sent_exchange_mtu_request_client_rx_mtu_247 | [t2_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_24_ll_feature_req | [t2_24_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t2_24_ll_feature_req.cpp) |
-| t3_1_ll_version_ind | [t3_1_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_1_ll_version_ind.cpp) |
-| t3_1_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_1_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_1_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_2_ll_version_ind | [t3_2_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_2_ll_version_ind.cpp) |
-| t3_3_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_3_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_3_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_4_ll_version_ind | [t3_4_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_4_ll_version_ind.cpp) |
-| t3_4_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_4_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_4_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_4_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk | [t3_4_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_4_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp) |
-| t3_5_ll_length_req | [t3_5_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_5_ll_length_req.cpp) |
-| t3_5_ll_version_ind | [t3_5_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_5_ll_version_ind.cpp) |
-| t3_5_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_5_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_5_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_6_ll_length_req | [t3_6_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_6_ll_length_req.cpp) |
-| t3_6_ll_version_ind | [t3_6_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_6_ll_version_ind.cpp) |
-| t3_6_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_7_ll_length_req | [t3_7_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_7_ll_length_req.cpp) |
-| t3_7_ll_version_ind | [t3_7_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_7_ll_version_ind.cpp) |
-| t3_7_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_7_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_7_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_8_ll_length_req | [t3_8_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_8_ll_length_req.cpp) |
-| t3_8_ll_version_ind | [t3_8_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_8_ll_version_ind.cpp) |
-| t3_8_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_8_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_8_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_8_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk | [t3_8_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_8_sent_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp) |
-| t3_9_ll_length_req | [t3_9_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_9_ll_length_req.cpp) |
-| t3_9_ll_version_ind | [t3_9_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_9_ll_version_ind.cpp) |
-| t3_9_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_10_ll_length_req | [t3_10_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_10_ll_length_req.cpp) |
-| t3_10_ll_version_ind | [t3_10_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_10_ll_version_ind.cpp) |
-| t3_11_ll_length_req | [t3_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_11_ll_length_req.cpp) |
-| t3_11_ll_version_ind | [t3_11_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_11_ll_version_ind.cpp) |
-| t3_11_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_11_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_11_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_12_ll_length_req | [t3_12_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_12_ll_length_req.cpp) |
-| t3_13_ll_version_ind | [t3_13_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_13_ll_version_ind.cpp) |
-| t3_13_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_13_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_13_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_14_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_15_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_15_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_15_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_18_sent_exchange_mtu_request_client_rx_mtu_247 | [t3_18_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_18_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t3_25_ll_length_req | [t3_25_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_25_ll_length_req.cpp) |
-| t3_27_ll_version_ind | [t3_27_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t3_27_ll_version_ind.cpp) |
-
-</details>
 
 <details>
-<summary><b>View BLE v2.5.0 Exploits</b></summary>
+<summary><b>View NXP BLE v2.2.0 Exploits</b></summary>
 
 | Vulnerability Name | Exploit |
 | --- | --- |
-| t1_2_connect_ind | [t1_2_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v250/t1_2_connect_ind.cpp) |
-| t1_3_connect_ind | [t1_3_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v250/t1_3_connect_ind.cpp) |
-
-</details>
-
-<details>
-<summary><b>View BLE v3.5.0 Exploits</b></summary>
-
-| Vulnerability Name | Exploit |
-| --- | --- |
-| t1_8_ll_version_ind | [t1_8_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t1_8_ll_version_ind.cpp) |
-| t1_11_ll_length_req | [t1_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t1_11_ll_length_req.cpp) |
-| t2_5_rcvd_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk | [t2_5_rcvd_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_5_rcvd_pairing_request_authreq_bonding_secureconnection__initiator_keys_ltk_irk_csrk__responder_keys_ltk_irk_csrk.cpp) |
-| t2_6_ll_version_ind | [t2_6_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_6_ll_version_ind.cpp) |
-| t2_8_ll_length_req | [t2_8_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_8_ll_length_req.cpp) |
-| t2_8_ll_version_ind | [t2_8_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_8_ll_version_ind.cpp) |
-| t2_9_ll_length_req | [t2_9_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_9_ll_length_req.cpp) |
-| t2_11_ll_length_req | [t2_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t2_11_ll_length_req.cpp) |
-| t3_5_ll_version_ind | [t3_5_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t3_5_ll_version_ind.cpp) |
-| t3_6_ll_version_ind | [t3_6_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t3_6_ll_version_ind.cpp) |
-| t3_8_ll_version_ind | [t3_8_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v350/t3_8_ll_version_ind.cpp) |
-
-</details>
-
-<details>
-<summary><b>View BLE v3.7.1 Exploits</b></summary>
-
-| Vulnerability Name | Exploit |
-| --- | --- |
-| t1_2_connect_ind | [t1_2_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_2_connect_ind.cpp) |
-| t1_2_ll_feature_req | [t1_2_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_2_ll_feature_req.cpp) |
-| t1_3_ll_feature_req | [t1_3_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_3_ll_feature_req.cpp) |
-| t1_4_connect_ind | [t1_4_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_4_connect_ind.cpp) |
-| t1_5_connect_ind | [t1_5_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_5_connect_ind.cpp) |
-| t1_5_ll_feature_req | [t1_5_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_5_ll_feature_req.cpp) |
-| t1_33_ll_feature_req | [t1_33_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_33_ll_feature_req.cpp) |
-| t1_36_ll_feature_req | [t1_36_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t1_36_ll_feature_req.cpp) |
-| t2_2_ll_feature_req | [t2_2_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_2_ll_feature_req.cpp) |
-| t2_3_ll_feature_req | [t2_3_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_3_ll_feature_req.cpp) |
-| t2_5_ll_feature_req | [t2_5_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_5_ll_feature_req.cpp) |
-| t2_8_ll_length_req | [t2_8_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_8_ll_length_req.cpp) |
-| t2_9_ll_feature_req | [t2_9_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_9_ll_feature_req.cpp) |
-| t2_32_ll_feature_req | [t2_32_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_32_ll_feature_req.cpp) |
-| t2_33_ll_feature_req | [t2_33_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_33_ll_feature_req.cpp) |
-| t2_34_ll_feature_req | [t2_34_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_34_ll_feature_req.cpp) |
-| t2_35_ll_feature_req | [t2_35_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v371/t2_35_ll_feature_req.cpp) |
-
-</details>
-
-<details>
-<summary><b>View BLE v4.1.0 Exploits</b></summary>
-
-| Vulnerability Name | Exploit |
-| --- | --- |
-| t1_10_ll_length_req | [t1_10_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t1_10_ll_length_req.cpp) |
-| t1_11_ll_length_req | [t1_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t1_11_ll_length_req.cpp) |
-| t1_12_ll_feature_req | [t1_12_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t1_12_ll_feature_req.cpp) |
-| t1_14_ll_feature_req | [t1_14_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t1_14_ll_feature_req.cpp) |
-| t1_14_sent_exchange_mtu_request_client_rx_mtu_247 | [t1_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t1_14_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
-| t2_3_ll_version_ind | [t2_3_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_3_ll_version_ind.cpp) |
-| t2_6_ll_length_req | [t2_6_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_6_ll_length_req.cpp) |
-| t2_9_ll_length_req | [t2_9_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_9_ll_length_req.cpp) |
-| t2_10_ll_length_req | [t2_10_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_10_ll_length_req.cpp) |
-| t2_11_ll_length_req | [t2_11_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_11_ll_length_req.cpp) |
-| t2_12_ll_feature_req | [t2_12_ll_feature_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t2_12_ll_feature_req.cpp) |
-| t3_4_ll_length_req | [t3_4_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t3_4_ll_length_req.cpp) |
-| t3_10_ll_length_req | [t3_10_ll_length_req.cpp](./target-nxp/ble_exploits_multi_version/ble_v410/t3_10_ll_length_req.cpp) |
+| llid_nxp_blx| [llid_nxp_blx.cpp](./target-nxp-multiversion/ble_exploit_multiversion/llid_nxp_blx.cpp) |
 
 </details>
 
