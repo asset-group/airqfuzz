@@ -249,14 +249,9 @@ To this day, aIRQFUZZ has found 22 potential crashes in the BLE implementation o
 
 
 ## 6.2. Available Exploits
-<details>
-<summary><b>View BLE v2.2.99 Exploits</b></summary>
-
-| Vulnerability Name | Exploit |
-| --- | --- |
-| t1_1_connect_ind | [t1_1_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_1_connect_ind.cpp) |
-| t1_4_connect_ind | [t1_4_connect_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_4_connect_ind.cpp) |
-| t1_6_sent_exchange_mtu_request_client_rx_mtu_247 | [t1_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_6_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
+| Vulnerability | Firmware version | Exploit |
+| --- | --- | --- |
+| LLID = 0 crash | NXP KW41Z SDK 2.2.0 (BLE middleware 1.2.6) | [llid_nxp_blx.cpp](./target-nxp-multiversion/ble_exploit_multiversion/llid_nxp_blx.cpp) |
 | t1_9_sent_exchange_mtu_request_client_rx_mtu_247 | [t1_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_9_sent_exchange_mtu_request_client_rx_mtu_247.cpp) |
 | t1_10_ll_version_ind | [t1_10_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_10_ll_version_ind.cpp) |
 | t1_11_ll_version_ind | [t1_11_ll_version_ind.cpp](./target-nxp/ble_exploits_multi_version/ble_v220/t1_11_ll_version_ind.cpp) |
